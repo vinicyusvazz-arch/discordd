@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODS Call</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login">
+  <div class="login-card">
+    <div class="logo">ODS</div>
+    <h1>Seu lugar para a galera</h1>
+    <p>Crie uma sala, envie o convite e conversem todos juntos.</p>
+    <input id="username" maxlength="32" placeholder="Seu nome">
+    <input id="roomName" maxlength="40" placeholder="Nome da sala" value="Sala da galera">
+    <div class="join-row"><button id="create">Criar sala</button><button id="join" class="secondary">Entrar por convite</button></div>
+    <div id="joinBox" class="hidden"><input id="hostId" placeholder="ID do host ou use o link completo"><button id="joinHost">Entrar</button></div>
+    <small>WebRTC • áudio • vídeo • tela • chat • sem Firebase</small>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <aside class="servers">
+    <div class="server home">O</div><i></i><div class="server active">🎮</div><div class="server">🎵</div><div class="server">💻</div><div class="server add">＋</div>
+  </aside>
+
+  <aside class="channels">
+    <header><b id="serverName">ODS Community</b><span>⌄</span></header>
+    <div class="find">⌕ Procurar</div>
+    <div class="cat">CANAIS DE TEXTO <b>＋</b></div>
+    <button class="channel active"># <span>geral</span></button>
+    <button class="channel"># <span>memes</span></button>
+    <button class="channel"># <span>clipes</span></button>
+    <div class="cat">CANAIS DE VOZ <b>＋</b></div>
+    <button class="channel voice active">🔊 <span id="voiceName">Geral</span></button>
+    <div id="voiceUsers"></div>
+    <div class="userbar"><img id="meAvatar"><div><b id="meName"></b><small>● online</small></div><button id="miniMute">🎙</button><button id="miniSettings">⚙</button></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><strong>🔊 <span id="topRoom">Geral</span></strong><small>Conecte-se e converse com sua galera</small></div>
+      <nav><button id="invite">↗</button><button id="search">⌕</button><button id="toggleMembers">👥</button><button id="gear">⚙</button></nav>
+    </header>
+
+    <section class="workspace">
+      <div id="empty" class="empty"><div>👋</div><h2>Bem-vindo à sala!</h2><p>Envie o convite para seus amigos e entre na call.</p><button id="inviteBig">🔗 Copiar convite</button></div>
+      <div id="chat" class="chat"></div>
+      <div id="videos" class="videos"></div>
+    </section>
+
+    <form id="chatForm"><button type="button" id="plus">＋</button><input id="chatInput" placeholder="Mensagem para todos..."><button>➤</button></form>
+
+    <footer class="callbar">
+      <div class="status"><b>● Voz conectada</b><small id="statusText">P2P • aguardando amigos</small></div>
+      <div class="callbuttons">
+        <button id="mic" title="Microfone">🎙</button>
+        <button id="cam" title="Câmera">📹</button>
+        <button id="share" title="Compartilhar tela">🖥️</button>
+        <button id="deafen" title="Desativar áudio">🎧</button>
+        <button id="leave" class="red" title="Sair">☎</button>
+      </div>
+      <button id="inviteBottom">🔗</button>
+    </footer>
+  </main>
+
+  <aside id="members" class="members">
+    <h4>MEMBROS — <span id="count">1</span></h4>
+    <div id="memberList"></div>
+  </aside>
+</div>
+<div id="toast"></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
